@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIを使ってみた体験レポート</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: linear-gradient(135deg, #fdf6ff 0%, #f0f8ff 100%);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #a78bfa, #60a5fa);
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: clamp(22px, 5vw, 32px);
+      font-weight: 900;
+      color: #4c1d95;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #888;
+    }
+
+    /* プロフィールカード */
+    .profile-card {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(167, 139, 250, 0.15);
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f9a8d4, #c4b5fd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin: 0 auto 14px;
+    }
+
+    .profile-card .name {
+      font-size: 22px;
+      font-weight: 900;
+      color: #4c1d95;
+      margin-bottom: 4px;
+    }
+
+    .profile-card .label {
+      font-size: 13px;
+      color: #a78bfa;
+      font-weight: bold;
+    }
+
+    /* Q&Aカード */
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .qa-card {
+      background: white;
+      border-radius: 18px;
+      padding: 22px 22px;
+      box-shadow: 0 4px 16px rgba(96, 165, 250, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qa-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      border-radius: 18px 0 0 18px;
+    }
+
+    .qa-card:nth-child(1)::before { background: #a78bfa; }
+    .qa-card:nth-child(2)::before { background: #60a5fa; }
+    .qa-card:nth-child(3)::before { background: #34d399; }
+    .qa-card:nth-child(4)::before { background: #f9a8d4; }
+    .qa-card:nth-child(5)::before { background: #fbbf24; }
+
+    .qa-card .question {
+      font-size: 12px;
+      font-weight: bold;
+      color: #aaa;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qa-card .question .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      color: white;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .qa-card:nth-child(1) .num { background: #a78bfa; }
+    .qa-card:nth-child(2) .num { background: #60a5fa; }
+    .qa-card:nth-child(3) .num { background: #34d399; }
+    .qa-card:nth-child(4) .num { background: #f9a8d4; }
+    .qa-card:nth-child(5) .num { background: #fbbf24; }
+
+    .qa-card .answer {
+      font-size: clamp(17px, 4vw, 21px);
+      font-weight: 800;
+      color: #1e1b4b;
+      line-height: 1.5;
+    }
+
+    /* フッター */
+    .footer-card {
+      background: linear-gradient(135deg, #4c1d95, #1e40af);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      color: white;
+    }
+
+    .footer-card .icon {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .footer-card p {
+      font-size: 14px;
+      opacity: 0.85;
+      line-height: 1.8;
+    }
+
+    .footer-card .highlight {
+      font-size: 18px;
+      font-weight: 900;
+      opacity: 1;
+      margin: 10px 0 6px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ヘッダー -->
+    <div class="header">
+      <div class="badge">✨ EXPERIENCE REPORT</div>
+      <h1>AIを使ってみた<br>体験レポート</h1>
+      <p>Claude Code との仕事を振り返って</p>
+    </div>
+
+    <!-- プロフィール -->
+    <div class="profile-card">
+      <div class="avatar">🐱</div>
+      <div class="name">なおねこ</div>
+      <div class="label">体験者</div>
+    </div>
+
+    <!-- Q&A -->
+    <div class="qa-list">
+
+      <div class="qa-card">
+        <div class="question">
+          <span class="num">1</span>
+          AIと何をしましたか？
+        </div>
+        <div class="answer">Claude Code と仕事した</div>
+      </div>
+
+      <div class="qa-card">
+        <div class="question">
+          <span class="num">2</span>
+          使ってみてどうでしたか？
+        </div>
+        <div class="answer">なんでもやってくれる</div>
+      </div>
+
+      <div class="qa-card">
+        <div class="question">
+          <span class="num">3</span>
+          今後どう使いたいですか？
+        </div>
+        <div class="answer">毎日相談しよ</div>
+      </div>
+
+      <div class="qa-card">
+        <div class="question">
+          <span class="num">4</span>
+          最後にひとこと！
+        </div>
+        <div class="answer">日々頑張ります！</div>
+      </div>
+
+    </div>
+
+    <!-- フッター -->
+    <div class="footer-card">
+      <div class="icon">🤖</div>
+      <p>このレポートは</p>
+      <p class="highlight">Claude Code と一緒に作りました</p>
+      <p>AIと一緒なら、できないことなんてない。<br>さあ、あなたも始めよう。</p>
+    </div>
+
+    <p class="footer-note">© 2026 なおねこ · Powered by Claude Code</p>
+
+  </div>
+</body>
+</html>
